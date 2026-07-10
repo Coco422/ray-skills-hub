@@ -9,7 +9,7 @@
 | Skill | Source | Version | Maturity | Recommended | Path |
 | --- | --- | --- | --- | --- | --- |
 | `hv-analysis` | team | `v0.2.0` | stable | yes | `skills/team/hv-analysis` |
-| `manage-skills-hub` | team | `v0.4.0` | stable | yes | `skills/team/manage-skills-hub` |
+| `manage-skills-hub` | team | `v0.5.0` | stable | yes | `skills/team/manage-skills-hub` |
 | `neat-freak` | team | `v0.2.0` | stable | yes | `skills/team/neat-freak` |
 | `project-daily-summary` | team | `v0.2.0` | stable | yes | `skills/team/project-daily-summary` |
 | `ray-xiaofan-illustrations` | team | `v0.4.0` | beta | yes | `skills/team/ray-xiaofan-illustrations` |
@@ -19,8 +19,8 @@
 | Skill | Source | Version | Maturity | Recommended | Path |
 | --- | --- | --- | --- | --- | --- |
 | `ray-writer` | personal | `v0.2.0` | stable | yes | `skills/personal/ray-writer` |
-| `capture` | personal | `v0.1.0` | beta | yes | `skills/personal/capture` |
-| `codex-mac-patch` | personal | `v0.1.0` | beta | yes | `skills/personal/codex-mac-patch` |
+| `capture` | personal | `v0.1.1` | beta | yes | `skills/personal/capture` |
+| `codex-mac-patch` | personal | `v0.1.1` | beta | yes | `skills/personal/codex-mac-patch` |
 
 ### Third Party
 
@@ -134,11 +134,15 @@ curl -fsSL https://raw.githubusercontent.com/Coco422/ray-skills-hub/main/scripts
 
 ## Catalog
 
-`CATALOG.yaml` 是机器可读索引。新增 skill 时保持三件事一致：
+`CATALOG.yaml` 是唯一机器可读索引，README 表格和站点都必须与它一致。新增或更新 skill 时保持：
 
 - `id` 等于 `SKILL.md` frontmatter 里的 `name`
 - `path` 指向真实 skill 目录
 - `version` 标注当前 hub 收录版本
+- `source` 与目录根一致，第三方条目使用固定 upstream ref 和已知 license
+- README 对应表格行与 catalog 的版本、成熟度、推荐状态和路径一致
+
+`scripts/validate_catalog.py` 会同时检查未登记/失效目录、重复 id/path、README 行、日期、来源路径和第三方 provenance。
 
 ## Collaborate
 
@@ -147,8 +151,8 @@ curl -fsSL https://raw.githubusercontent.com/Coco422/ray-skills-hub/main/scripts
 1. Fork `Coco422/ray-skills-hub` 到自己的 GitHub 账号。
 2. 从 fork 新建分支，例如 `feat/add-my-skill` 或 `fix/update-skill-name`。
 3. 把团队 skill 放到 `skills/team/<skill-name>/`；Ray 个人 skill 放到 `skills/personal/<skill-name>/`。目录名必须等于 `SKILL.md` frontmatter 里的 `name`。
-4. 更新 `CATALOG.yaml` 和 README 的 Skills 表。
-5. 本地验证 YAML、路径、frontmatter name 一致。
+4. 只修改目标 skill 的目录、`CATALOG.yaml` 对应条目和 README 对应表格行；普通 skill PR 不修改 hub 级 `version` / `updated`。
+5. 运行 `npm run validate`、目标 skill 的 `quick_validate.py`；涉及站点或目录数据时再运行 `npm run build`。
 6. Push 到自己的 fork，并向 `Coco422/ray-skills-hub:main` 发 PR。
 7. 在 PR 描述里写清 skill 用途、触发场景、来源/授权、是否需要 assets，以及建议安装路径。
 

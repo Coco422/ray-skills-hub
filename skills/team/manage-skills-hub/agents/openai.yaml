@@ -1,4 +1,4 @@
 interface:
   display_name: "Skills Hub 管理"
-  short_description: "管理、安装和维护 Ray Skills Hub 里的 Codex skills"
-  default_prompt: "Use $manage-skills-hub to 帮我查看、安装、添加或更新 Ray Skills Hub 里的 skill。"
+  short_description: "管理 Ray Skills Hub、审计目录并处理 skill PR 冲突"
+  default_prompt: "Use $manage-skills-hub to 审计这个 Skills Hub，并修复当前 PR 冲突。"

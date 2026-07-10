@@ -1,7 +1,7 @@
 hub:
   name: ray-skills-hub
-  version: v0.5.0
-  updated: "2026-07-09"
+  version: v0.6.0
+  updated: "2026-07-10"
 
 skills:
   - id: hv-analysis
@@ -43,7 +43,7 @@ skills:
     owner: Ray
     recommended: true
     maturity: stable
-    version: v0.4.0
+    version: v0.5.0
     license: MIT
     upstream: null
     tags:
@@ -51,7 +51,9 @@ skills:
       - catalog
       - maintenance
       - installation
-    last_reviewed: "2026-06-12"
+      - github
+      - pull-requests
+    last_reviewed: "2026-07-10"
 
   - id: ray-xiaofan-illustrations
     path: skills/team/ray-xiaofan-illustrations
@@ -93,7 +95,7 @@ skills:
     owner: Ray
     recommended: true
     maturity: beta
-    version: v0.1.0
+    version: v0.1.1
     license: private
     upstream: null
     tags:
@@ -103,7 +105,7 @@ skills:
       - patch
       - asar
       - unlock
-    last_reviewed: "2026-06-12"
+    last_reviewed: "2026-07-10"
 
   - id: project-daily-summary
     path: skills/team/project-daily-summary
@@ -127,7 +129,7 @@ skills:
     owner: Ray
     recommended: true
     maturity: beta
-    version: v0.1.0
+    version: v0.1.1
     license: private
     upstream: null
     tags:
@@ -136,7 +138,7 @@ skills:
       - pdf
       - playwright
       - inbox
-    last_reviewed: "2026-06-12"
+    last_reviewed: "2026-07-10"
 
   - id: gzh-design
     path: third_party/isjiamu/gzh-design-skill
