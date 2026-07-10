@@ -30,7 +30,7 @@
 
 ## Quick Start
 
-- 管理这个 hub、处理 skill PR 冲突、审计目录、添加/更新 skill、准备发版：用 `$manage-skills-hub`。
+- 管理这个 hub、查看可用 skills、添加/更新 skill、准备发版：用 `$manage-skills-hub`。
 - 生成 Ray / 小反风格中文正文配图：用 `$ray-xiaofan-illustrations`。
 - 做项目级日报：用 `$project-daily-summary`。
 - 做会话收尾知识整理：用 `$neat-freak`。
